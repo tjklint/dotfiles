@@ -186,23 +186,23 @@ link_configs() {
   echo "🔗 Linking config files..."
 
   # zsh
-  ln -sfn "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
+  ln -sfn "$DOTFILES_DIR/shell/.zshrc" "$HOME/.zshrc"
 
   # git
-  ln -sfn "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
+  ln -sfn "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
 
   # opencode
   mkdir -p "$HOME/.config/opencode"
-  ln -sfn "$DOTFILES_DIR/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
+  ln -sfn "$DOTFILES_DIR/ai/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
 
   # fastfetch
   mkdir -p "$HOME/.config/fastfetch"
-  ln -sfn "$DOTFILES_DIR/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+  ln -sfn "$DOTFILES_DIR/system/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 
   # Ghostty
   mkdir -p "$HOME/.config/ghostty"
-  ln -sfn "$DOTFILES_DIR/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
-  ln -sfn "$DOTFILES_DIR/tabs.css" "$HOME/.config/ghostty/tabs.css"
+  ln -sfn "$DOTFILES_DIR/terminal/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
+  ln -sfn "$DOTFILES_DIR/terminal/tabs.css" "$HOME/.config/ghostty/tabs.css"
 
   echo "✓ Config files linked"
 }

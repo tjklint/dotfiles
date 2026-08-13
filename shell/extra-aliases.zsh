@@ -13,7 +13,7 @@ alias glog="git log --oneline --graph --decorate --all"
 alias fap="git fetch --all --prune"
 
 # Quick edits
-alias zshrc="code ~/dotfiles/.zshrc"
+alias zshrc="code ~/dotfiles/shell/.zshrc"
 alias zshconfig="code ~/dotfiles"
 
 # System

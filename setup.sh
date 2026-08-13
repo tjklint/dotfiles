@@ -189,7 +189,7 @@ link_configs() {
   ln -sfn "$DOTFILES_DIR/shell/.zshrc" "$HOME/.zshrc"
 
   # git
-  ln -sfn "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
+  ln -sfn "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
 
   # opencode
   mkdir -p "$HOME/.config/opencode"

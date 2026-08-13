@@ -1,8 +1,8 @@
 # Dotfiles
 
-Personal dotfiles for macOS and Linux (Arch/Ubuntu/Fedora). Configuration lives
-flat at the repo root and is symlinked into place by `setup.sh`, so edits in the
-repo apply instantly.
+Personal dotfiles for macOS and Linux (Arch/Ubuntu/Fedora). Configuration is
+organized by concern into top-level folders and symlinked into place by
+`setup.sh`, so edits in the repo apply instantly.
 
 ## Quick start
 

@@ -193,7 +193,7 @@ link_configs() {
 
   # opencode
   mkdir -p "$HOME/.config/opencode"
-  ln -sfn "$DOTFILES_DIR/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
+  ln -sfn "$DOTFILES_DIR/ai/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
 
   # fastfetch
   mkdir -p "$HOME/.config/fastfetch"

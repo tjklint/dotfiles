@@ -186,7 +186,7 @@ link_configs() {
   echo "🔗 Linking config files..."
 
   # zsh
-  ln -sfn "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
+  ln -sfn "$DOTFILES_DIR/shell/.zshrc" "$HOME/.zshrc"
 
   # git
   ln -sfn "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"

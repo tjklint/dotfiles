@@ -2,7 +2,7 @@
 # Sources modular configuration files from the repo root in a deliberate order:
 # oh-my-zsh first so our aliases/functions can override its defaults.
 
-ZSH_CONFIG_DIR="$HOME/dotfiles"
+ZSH_CONFIG_DIR="$HOME/dotfiles/shell"
 
 # 1. Oh My Zsh (must load before aliases so our aliases win)
 source "$ZSH_CONFIG_DIR/oh-my-zsh.zsh"

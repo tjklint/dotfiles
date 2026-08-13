@@ -22,15 +22,15 @@ run once per fresh machine; afterwards edits apply live through the symlinks.
 
 ## What's configured
 
-| File                | Installed by setup.sh as                          |
-| ------------------- | ------------------------------------------------- |
-| `.zshrc`            | `~/.zshrc`                                        |
-| `.gitconfig`        | `~/.gitconfig`                                    |
-| `opencode.jsonc`    | `~/.config/opencode/opencode.jsonc`               |
-| `fastfetch.jsonc`   | `~/.config/fastfetch/config.jsonc`                |
-| `config.ghostty`    | `~/.config/ghostty/config.ghostty`                |
-| `tabs.css`          | `~/.config/ghostty/tabs.css`                      |
-| `*.zsh` modules     | sourced from `~/.zshrc`                           |
+| File                          | Installed by setup.sh as                          |
+| ----------------------------- | ------------------------------------------------- |
+| `shell/.zshrc`                | `~/.zshrc`                                        |
+| `git/.gitconfig`              | `~/.gitconfig`                                    |
+| `ai/opencode.jsonc`           | `~/.config/opencode/opencode.jsonc`               |
+| `system/fastfetch.jsonc`      | `~/.config/fastfetch/config.jsonc`                |
+| `terminal/config.ghostty`     | `~/.config/ghostty/config.ghostty`                |
+| `terminal/tabs.css`           | `~/.config/ghostty/tabs.css`                      |
+| `shell/*.zsh` modules         | sourced from `~/.zshrc`                           |
 
 To override the clone location, set `DOTFILES_DIR` before running:
 

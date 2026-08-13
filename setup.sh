@@ -201,8 +201,8 @@ link_configs() {
 
   # Ghostty
   mkdir -p "$HOME/.config/ghostty"
-  ln -sfn "$DOTFILES_DIR/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
-  ln -sfn "$DOTFILES_DIR/tabs.css" "$HOME/.config/ghostty/tabs.css"
+  ln -sfn "$DOTFILES_DIR/terminal/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
+  ln -sfn "$DOTFILES_DIR/terminal/tabs.css" "$HOME/.config/ghostty/tabs.css"
 
   echo "✓ Config files linked"
 }

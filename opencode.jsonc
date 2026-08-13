@@ -4,8 +4,8 @@
   // Default agent when opencode starts. Forces a plan to exist before any edits.
   "default_agent": "plan",
 
-  // Default model used by the build agent. Kimi K2.7 via Fireworks.
-  "model": "fireworks-ai/accounts/fireworks/models/kimi-k2p7-code",
+  // Default model used by the build agent. Kimi K3 via Fireworks.
+  "model": "fireworks-ai/accounts/fireworks/models/kimi-k3",
 
   // Small/cheap model for title generation, summaries, and other token-heavy chores.
   "small_model": "fireworks-ai/accounts/fireworks/models/deepseek-v4-flash",
@@ -14,12 +14,12 @@
   "agent": {
     "plan": {
       // Same strong model for planning and building, routed via Fireworks.
-      "model": "fireworks-ai/accounts/fireworks/models/kimi-k2p7-code",
+      "model": "fireworks-ai/accounts/fireworks/models/kimi-k3",
       "mode": "primary",
       "description": "Plans features and architectures before any code is edited."
     },
     "build": {
-      "model": "fireworks-ai/accounts/fireworks/models/kimi-k2p7-code",
+      "model": "fireworks-ai/accounts/fireworks/models/kimi-k3",
       "mode": "primary",
       "description": "Writes and edits code based on an approved plan."
     }

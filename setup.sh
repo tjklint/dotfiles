@@ -197,7 +197,7 @@ link_configs() {
 
   # fastfetch
   mkdir -p "$HOME/.config/fastfetch"
-  ln -sfn "$DOTFILES_DIR/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+  ln -sfn "$DOTFILES_DIR/system/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
 
   # Ghostty
   mkdir -p "$HOME/.config/ghostty"

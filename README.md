@@ -27,6 +27,7 @@ run once per fresh machine; afterwards edits apply live through the symlinks.
 | `shell/.zshrc`                | `~/.zshrc`                                        |
 | `git/.gitconfig`              | `~/.gitconfig`                                    |
 | `ai/opencode.jsonc`           | `~/.config/opencode/opencode.jsonc`               |
+| `ai/claude/skills/*`          | `~/.claude/skills/*`                              |
 | `system/fastfetch.jsonc`      | `~/.config/fastfetch/config.jsonc`                |
 | `terminal/config.ghostty`     | `~/.config/ghostty/config.ghostty`                |
 | `terminal/tabs.css`           | `~/.config/ghostty/tabs.css`                      |

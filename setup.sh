@@ -195,6 +195,13 @@ link_configs() {
   mkdir -p "$HOME/.config/opencode"
   ln -sfn "$DOTFILES_DIR/ai/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
 
+  # Claude Code skills
+  mkdir -p "$HOME/.claude/skills"
+  for skill in "$DOTFILES_DIR"/ai/claude/skills/*/; do
+    [ -d "$skill" ] || continue
+    ln -sfn "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
+  done
+
   # fastfetch
   mkdir -p "$HOME/.config/fastfetch"
   ln -sfn "$DOTFILES_DIR/system/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"

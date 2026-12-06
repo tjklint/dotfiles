@@ -3,6 +3,8 @@ set -e
 
 echo "🚀 Setting up dotfiles environment..."
 
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
+
 # Detect OS and package manager
 detect_package_manager() {
   if command -v pacman &> /dev/null; then
@@ -35,7 +37,7 @@ install_packages() {
       sudo pacman -Syu --noconfirm
       sudo pacman -S --noconfirm \
         git code ghostty \
-        nvm pnpm tmux \
+        pnpm tmux \
         fzf ripgrep jq eza bat qrencode lsof
       ;;
     brew)
@@ -50,16 +52,22 @@ install_packages() {
       echo "Installing packages via apt..."
       sudo apt update
       sudo apt install -y \
-        git code ghostty \
-        nodejs npm tmux \
+        git nodejs npm tmux \
         fzf ripgrep jq eza bat qrencode lsof gh
+      echo ""
+      echo "⚠️  code and ghostty aren't in default apt repos; install them manually:"
+      echo "   VS Code:  https://code.visualstudio.com/docs/setup/linux"
+      echo "   Ghostty:  https://ghostty.org/docs/install"
       ;;
     dnf)
       echo "Installing packages via dnf..."
       sudo dnf install -y \
-        git code ghostty \
-        nodejs npm tmux \
+        git nodejs npm tmux \
         fzf ripgrep jq eza bat qrencode lsof gh
+      echo ""
+      echo "⚠️  code and ghostty aren't in default dnf repos; install them manually:"
+      echo "   VS Code:  https://code.visualstudio.com/docs/setup/linux"
+      echo "   Ghostty:  https://ghostty.org/docs/install"
       ;;
   esac
 }
@@ -112,20 +120,19 @@ install_zoxide() {
   fi
 }
 
-# Install macchina (if not already installed)
-install_macchina() {
-  if command -v macchina &> /dev/null; then
-    echo "✓ macchina already installed"
+# Install fastfetch (if not already installed)
+install_fastfetch() {
+  if command -v fastfetch &> /dev/null; then
+    echo "✓ fastfetch already installed"
   else
-    echo "Installing macchina..."
-    if [ "$PM" = "pacman" ]; then
-      sudo pacman -S --noconfirm macchina
-    elif [ "$PM" = "brew" ]; then
-      brew install macchina
-    else
-      curl -fsSL https://sh.macchina.cc | sh
-    fi
-    echo "✓ macchina installed"
+    echo "Installing fastfetch..."
+    case "$PM" in
+      pacman) sudo pacman -S --noconfirm fastfetch ;;
+      brew)   brew install fastfetch ;;
+      apt)    sudo apt install -y fastfetch ;;
+      dnf)    sudo dnf install -y fastfetch ;;
+    esac
+    echo "✓ fastfetch installed"
   fi
 }
 
@@ -153,18 +160,58 @@ install_gh() {
   fi
 }
 
-# Symlink Claude Code skills from this repo into ~/.claude/skills
-link_claude_skills() {
-  local src_dir
-  src_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/claude/skills"
-  [ -d "$src_dir" ] || return 0
+# Install zsh plugins (autosuggestions + syntax highlighting)
+install_zsh_plugins() {
+  echo "Installing zsh plugins..."
+  PLUGINS_DIR="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins"
+  mkdir -p "$PLUGINS_DIR"
+
+  if [ -d "$PLUGINS_DIR/zsh-autosuggestions/.git" ]; then
+    echo "✓ zsh-autosuggestions already installed"
+  else
+    git clone --depth 1 https://github.com/zsh-users/zsh-autosuggestions "$PLUGINS_DIR/zsh-autosuggestions"
+    echo "✓ zsh-autosuggestions installed"
+  fi
+
+  if [ -d "$PLUGINS_DIR/zsh-syntax-highlighting/.git" ]; then
+    echo "✓ zsh-syntax-highlighting already installed"
+  else
+    git clone --depth 1 https://github.com/zsh-users/zsh-syntax-highlighting "$PLUGINS_DIR/zsh-syntax-highlighting"
+    echo "✓ zsh-syntax-highlighting installed"
+  fi
+}
+
+# Link config files into place
+link_configs() {
+  echo "🔗 Linking config files..."
+
+  # zsh
+  ln -sfn "$DOTFILES_DIR/shell/.zshrc" "$HOME/.zshrc"
+
+  # git
+  ln -sfn "$DOTFILES_DIR/git/.gitconfig" "$HOME/.gitconfig"
+
+  # opencode
+  mkdir -p "$HOME/.config/opencode"
+  ln -sfn "$DOTFILES_DIR/ai/opencode.jsonc" "$HOME/.config/opencode/opencode.jsonc"
+
+  # Claude Code skills
   mkdir -p "$HOME/.claude/skills"
-  for skill in "$src_dir"/*/; do
-    local name
-    name="$(basename "$skill")"
-    ln -sfn "${skill%/}" "$HOME/.claude/skills/$name"
-    echo "✓ Linked Claude skill: $name"
+  for skill in "$DOTFILES_DIR"/ai/claude/skills/*/; do
+    [ -d "$skill" ] || continue
+    ln -sfn "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
   done
+
+  # fastfetch
+  mkdir -p "$HOME/.config/fastfetch"
+  ln -sfn "$DOTFILES_DIR/system/fastfetch.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+
+  # Ghostty
+  mkdir -p "$HOME/.config/ghostty"
+  ln -sfn "$DOTFILES_DIR/terminal/config.ghostty" "$HOME/.config/ghostty/config.ghostty"
+  ln -sfn "$DOTFILES_DIR/terminal/tabs.css" "$HOME/.config/ghostty/tabs.css"
+
+  echo "✓ Config files linked"
 }
 
 # Run installations
@@ -173,9 +220,10 @@ install_nvm
 install_bun
 install_omz
 install_zoxide
-install_macchina
+install_fastfetch
 install_gh
-link_claude_skills
+install_zsh_plugins
+link_configs
 
 echo ""
 echo "✨ Setup complete!"

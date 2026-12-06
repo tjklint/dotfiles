@@ -1,0 +1,88 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+  "logo": {
+    "type": "auto",
+    "padding": {
+      "top": 0,
+      "left": 0,
+      "bottom": 0,
+      "right": 4
+    },
+    "printRemaining": true,
+    "preserveAspectRatio": false,
+    "position": "left"
+  },
+
+  "display": {
+    "separator": ": ",
+    "pipe": false,
+    "showErrors": false,
+    "color": {
+      "keys": "#ff6482",
+      "title": "#36f9f6",
+      "output": "",
+      "separator": "#7a5aaa"
+    },
+    "brightColor": true,
+    "bar": {
+      "char": {
+        "elapsed": "■",
+        "total": "-"
+      },
+      "border": {
+        "left": "[ ",
+        "right": " ]"
+      },
+      "color": {
+        "elapsed": "auto",
+        "total": "#7a5aaa",
+        "border": "#7a5aaa"
+      },
+      "width": 10
+    }
+  },
+
+  "modules": [
+    {
+      "type": "title",
+      "key": " ",
+      "fqdn": false,
+      "color": {
+        "user": "#ff6482",
+        "at": "#36f9f6",
+        "host": "#f97e72"
+      }
+    },
+    {
+      "type": "separator",
+      "string": "-",
+      "outputColor": "#7a5aaa"
+    },
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "display",
+    "de",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "localip",
+    "break",
+    {
+      "type": "colors",
+      "key": " ",
+      "symbol": "block",
+      "block": {
+        "width": 3,
+        "range": [0, 15]
+      }
+    }
+  ]
+}

@@ -153,6 +153,20 @@ install_gh() {
   fi
 }
 
+# Symlink Claude Code skills from this repo into ~/.claude/skills
+link_claude_skills() {
+  local src_dir
+  src_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/claude/skills"
+  [ -d "$src_dir" ] || return 0
+  mkdir -p "$HOME/.claude/skills"
+  for skill in "$src_dir"/*/; do
+    local name
+    name="$(basename "$skill")"
+    ln -sfn "${skill%/}" "$HOME/.claude/skills/$name"
+    echo "✓ Linked Claude skill: $name"
+  done
+}
+
 # Run installations
 install_packages
 install_nvm
@@ -161,6 +175,7 @@ install_omz
 install_zoxide
 install_macchina
 install_gh
+link_claude_skills
 
 echo ""
 echo "✨ Setup complete!"
